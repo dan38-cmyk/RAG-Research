@@ -60,6 +60,6 @@
   },
   "provider_status": "completed",
   "checked_at": "2026-11-30T20:58:27.622426+00:00",
-  "human_support_review": "pending",
+  "human_support_review": "Daniel reported on November 30, 2026 that he opened the original PostgreSQL explanation and confirmed that it matches the generated WHERE/HAVING answer. AI recorded this report.",
   "retrieval_check_passed": true
 }

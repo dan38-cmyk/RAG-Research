@@ -28,7 +28,7 @@ Daniel executed the check locally on November 30. The saved result records
 `generated`, model `gpt-4.1-mini-2025-04-14`, 357 input tokens and 72 output
 tokens. AI compared the supplied answer with the retrieved evidence: the claims
 about WHERE before aggregation and HAVING after aggregation are supported.
-Daniel's independent source interpretation is still pending. Public hosting and
+Daniel subsequently confirmed that he read the original WHERE/HAVING explanation and it matches the answer; see RESEARCH.md. Public hosting and
 pandas support remain pending. The `/saved-check` link reuses this actual run
 without making another model request.
 

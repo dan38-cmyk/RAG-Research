@@ -82,9 +82,17 @@ Proposed evaluation: keep a versioned question set with expected supporting sect
 - Actual question: How do I filter groups after calculating totals? Keyword retrieval ranked chunk `pg18-7024a1b24abc-023` first. GPT-4.1 mini generated a cited answer explaining WHERE before aggregation and HAVING after aggregation.
 - Hosted browser result supplied by Daniel: generated, response `resp_03926772b24d149f016b0df480e38087d2a9709ae10846258b`, 428 total tokens. This is separate from the saved local run.
 - Decision: implement a small inspectable keyword/SQLite baseline first. The original vector/pgvector comparison remains planning research; embeddings are not implemented.
-- Limits: one source and one demonstrated question; pandas, semantic retrieval, broad accuracy evaluation and Daniel's independent source interpretation remain pending. Paid generation is capped at ten attempted requests per UTC day.
+- Limits: one source and one demonstrated question; pandas, semantic retrieval, broad accuracy evaluation remain pending; Daniel's source verification is recorded below. Paid generation is capped at ten attempted requests per UTC day.
 - Help received: AI implemented and checked the code; Daniel configured API access, executed the local check, deployed the service and supplied the hosted browser output.
 
 Changed: implemented import, storage, retrieval, OpenAI generation and an evidence interface; deployed a working first version.
 Checked: real local and hosted generation; AI compared the answer against its cited passages. See CHECKS.md.
-Next: independently review source support, test missing-evidence behavior and pandas questions, and compare retrieval alternatives.
+Next: test missing-evidence behavior and pandas questions, and compare retrieval alternatives.
+
+### Learner source verification · November 30, 2026
+
+Daniel opened the PostgreSQL 18 aggregate tutorial, located its WHERE/HAVING
+explanation, and compared it with the app's generated answer. He confirmed in
+chat, “oh yea it does match.” This verifies the claims that WHERE filters rows
+before aggregation and HAVING filters groups after aggregation. AI drafted this
+summary from Daniel's report.
