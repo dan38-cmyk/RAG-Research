@@ -1,0 +1,65 @@
+{
+  "question": "How do I filter groups after calculating totals?",
+  "retrieval": "keyword overlap baseline; no embeddings",
+  "sources": [
+    {
+      "url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "version": "18",
+      "sha256": "7024a1b24abc5a31e6428c500df560158633659273e9face565f9e08f1d375ae",
+      "fetched_at": "2026-11-30T20:40:36.911510+00:00",
+      "license": "https://www.postgresql.org/about/licence/",
+      "chunk_count": 30,
+      "chunking": "HTML paragraph/code boundaries; no token sizing"
+    }
+  ],
+  "retrieved_chunks": [
+    {
+      "id": "pg18-7024a1b24abc-023",
+      "source_url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "text": "It is important to understand the interaction between aggregates and SQL's WHERE and HAVING clauses. The fundamental difference between WHERE and HAVING is this: WHERE selects input rows before groups and aggregates are computed (thus, it controls which rows go into the aggregate computation), whereas HAVING selects group rows after groups and aggregates are computed. Thus, the WHERE clause must not contain aggregate functions; it makes no sense to try to use an aggregate to determine which rows will be inputs to the aggregates. On the other hand, the HAVING clause always contains aggregate functions. (Strictly speaking, you are allowed to write a HAVING clause that doesn't use aggregates, but it's seldom useful. The same condition could be used more efficiently at the WHERE stage.)",
+      "score": 2
+    },
+    {
+      "id": "pg18-7024a1b24abc-015",
+      "source_url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "text": "which gives us one output row per city. Each aggregate result is computed over the table rows matching that city. We can filter these grouped rows using HAVING:",
+      "score": 1
+    },
+    {
+      "id": "pg18-7024a1b24abc-025",
+      "source_url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "text": "Another way to select the rows that go into an aggregate computation is to use FILTER, which is a per-aggregate option:",
+      "score": 1
+    },
+    {
+      "id": "pg18-7024a1b24abc-026",
+      "source_url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "text": "SELECT city, count(*) FILTER (WHERE temp_lo < 45), max(temp_lo) FROM weather GROUP BY city;",
+      "score": 1
+    }
+  ],
+  "status": "generated",
+  "answer": "To filter groups after calculating totals, use the HAVING clause. HAVING applies conditions on groups after aggregates are computed, unlike WHERE which filters rows before aggregation. HAVING typically contains aggregate functions to filter on the aggregate results [pg18-7024a1b24abc-023, pg18-7024a1b24abc-015].",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "response_id": "resp_0420d5ce05a21eac016b0de371c2dc87d293ef6c5ff410f59a",
+  "usage": {
+    "input_tokens": 357,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 72,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 429
+  },
+  "provider_status": "completed",
+  "checked_at": "2026-11-30T20:58:27.622426+00:00",
+  "human_support_review": "pending",
+  "retrieval_check_passed": true
+}

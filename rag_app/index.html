@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL learning assistant</title>
+<style>body{font:18px/1.6 system-ui;color:#183047;background:#f6f7f9;max-width:900px;margin:40px auto;padding:0 20px}textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px}button{font:inherit;background:#184c76;color:white;border:0;padding:10px 22px;margin:12px 0;cursor:pointer}section{background:white;padding:20px;margin:20px 0;border:1px solid #d3dce4;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}a{color:#184c76}p{overflow-wrap:anywhere}</style>
+<h1>SQL learning assistant</h1>
+<p>Ask about PostgreSQL aggregates and inspect the evidence behind the answer. This first version searches PostgreSQL 18 documentation using a keyword baseline. pandas support is planned.</p>
+<form id="question-form"><label for="question">Your question</label><textarea id="question" maxlength="500" required>How do I filter groups after calculating totals?</textarea><button id="submit">Ask and inspect evidence</button></form>
+<p><a href="/saved-check" target="_blank">Open the saved check and model answer (no API call)</a></p>
+<p id="status" role="status"></p><div id="results"></div>
+<script>
+const form=document.querySelector('#question-form');
+function section(title,text){const box=document.createElement('section');const heading=document.createElement('h2');heading.textContent=title;const content=document.createElement('pre');content.textContent=text;box.append(heading,content);document.querySelector('#results').append(box);}
+form.addEventListener('submit',async event=>{event.preventDefault();const button=document.querySelector('#submit');button.disabled=true;document.querySelector('#results').replaceChildren();document.querySelector('#status').textContent='Retrieving evidence…';try{const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.querySelector('#question').value})});const data=await response.json();document.querySelector('#status').textContent=data.message||data.status;section('Model answer',data.answer||'Generation is pending.');section('Imported source',JSON.stringify(data.sources||[],null,2));for(const chunk of data.retrieved_chunks||[]){section('Retrieved stored chunk · '+chunk.id,chunk.text);const link=document.createElement('a');link.href=chunk.source_url;link.textContent='Open original PostgreSQL source';link.target='_blank';link.rel='noopener';document.querySelector('#results').append(link);}section('Run details',JSON.stringify({retrieval:data.retrieval,model:data.model,response_id:data.response_id,usage:data.usage},null,2));}catch(error){document.querySelector('#status').textContent='The request failed. Check that the local server is running.';}finally{button.disabled=false;}});
+</script></html>
