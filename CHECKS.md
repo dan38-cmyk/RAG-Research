@@ -41,3 +41,13 @@ The displayed answer distinguishes WHERE before aggregation from HAVING after
 aggregation and cites the retrieved passages. This confirms one hosted browser
 flow; broader accuracy and pandas coverage are untested. The earlier saved
 check is a separate local run.
+
+## Review 3 ? Checked release ? December 1, 2026
+
+- **My computer / AI-run local check:** Imported the PostgreSQL aggregate tutorial twice. Both imports contained 30 chunks; IDs and the source hash were unchanged, and the second import had no duplicate IDs. The check used a local SQLite database.
+- **My computer / AI-run restart check:** Started the local server, retrieved four matching passages, stopped it, and started it again. The second run returned the same four chunk IDs and one source. Generation was deliberately unconfigured for this check; no local model request was made. This does not establish persistence on the hosted server.
+- **Hosted app / AI-run supported question:** Asked ?How do I filter groups after calculating totals?? The generated answer distinguishes WHERE and HAVING and cites chunks `pg18-7024a1b24abc-023` and `pg18-7024a1b24abc-015`. AI compared the answer with those passages: the distinction is supported. [Full response and sources](evidence/hosted-check-1.json).
+- **Hosted app / AI-run unsupported question:** Asked ?What was Amazon internal DEA target last week?? The answer said the evidence did not contain that information; it did not invent a target. Two unrelated SQL passages were retrieved, illustrating that keyword overlap alone is not proof of relevance. [Full response](evidence/hosted-check-2.json).
+- **Hosted app / AI-run limited permissions check:** `GET /admin`, `GET /import`, and `POST /import` returned 404; a cross-origin `POST /ask` returned 400. The question endpoint is publicly accessible and no user role system is implemented. A request without an Origin header is not covered by the browser-origin check. HTTP does not encrypt traffic; do not enter sensitive information. These checks do not prove complete security or access restrictions.
+- **CI:** The repository?s GitHub Pages deployment workflow succeeded, but it builds/publishes the research site and does not establish that the RAG app passed application tests.
+- **Still pending:** Repeat import and persistence after a restart on the actual hosted server; independent human review; broader accuracy and pandas coverage. Local restart evidence is not a hosted restart.

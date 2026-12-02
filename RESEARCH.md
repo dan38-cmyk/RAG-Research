@@ -96,3 +96,7 @@ explanation, and compared it with the app's generated answer. He confirmed in
 chat, “oh yea it does match.” This verifies the claims that WHERE filters rows
 before aggregation and HAVING filters groups after aggregation. AI drafted this
 summary from Daniel's report.
+
+## Review 3 ? Checked release
+
+See [Review 3 checks](CHECKS.md#review-3--checked-release--december-1-2026) for separate local, hosted, and CI results, including evidence for supported and unsupported questions. The current implementation uses keyword overlap and SQLite; vector/graph approaches above remain research alternatives, not implemented retrieval. Hosted restart and repeat import remain pending. AI performed the recorded checks and drafted the record; no new learner observation or peer review is claimed.
