@@ -5,7 +5,7 @@ Standalone Review 1 Plan record. This is my individual work, separate from the g
 - **[Read the research](RESEARCH.md)**: sources, comparisons, decisions and changed/checked/next.
 - **[Contributions and AI assistance](LEARNING.md)**.
 - **[Checks and limitations](CHECKS.md)**.
-- **[Peer review](PEER-REVIEW.md)** — real feedback/response pending.
+- **[Peer review](PEER-REVIEW.md)** — feedback, response, and recheck.
 
 ## Browse the research website locally
 
