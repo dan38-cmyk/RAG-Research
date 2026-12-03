@@ -25,7 +25,7 @@ On GitHub, read RESEARCH.md directly; HTML files display as source.
 
 ## State
 
-The written plan was reviewed by Daniel. Peer feedback, independent source verification and final submission remain pending. Models and hosting constraints in the RAG plan are proposals, not implemented behavior. See the source record for specific boundaries.
+The written plan was reviewed by Daniel. Peer feedback and Daniel?s verification of the PostgreSQL WHERE/HAVING explanation are recorded in the linked records. Other source claims and broader accuracy are not all independently verified. Models and hosting constraints in the original RAG plan are proposals; see the later implementation and checks for actual behavior.
 
 ## Review 2 · working local SQL assistant
 
