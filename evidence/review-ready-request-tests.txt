@@ -1,0 +1,27 @@
+test_cross_origin_and_wrong_content_type_do_not_generate (test_requests.Requests.test_cross_origin_and_wrong_content_type_do_not_generate) ... 127.0.0.1 - - [06/Dec/2026 15:22:20] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:20] "POST /ask HTTP/1.1" 400 -
+ok
+test_evidence_only_never_calls_generator (test_requests.Requests.test_evidence_only_never_calls_generator) ... 127.0.0.1 - - [06/Dec/2026 15:22:20] "POST /ask HTTP/1.1" 200 -
+ok
+test_forwarded_https_same_host_can_inspect (test_requests.Requests.test_forwarded_https_same_host_can_inspect) ... 127.0.0.1 - - [06/Dec/2026 15:22:21] "POST /ask HTTP/1.1" 200 -
+ok
+test_health_exposes_no_secret (test_requests.Requests.test_health_exposes_no_secret) ... 127.0.0.1 - - [06/Dec/2026 15:22:21] "GET /health HTTP/1.1" 200 -
+ok
+test_invalid_json_and_payload_shapes_are_400 (test_requests.Requests.test_invalid_json_and_payload_shapes_are_400) ... 127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 400 -
+ok
+test_success_passes_retrieved_evidence_to_generator (test_requests.Requests.test_success_passes_retrieved_evidence_to_generator) ... 127.0.0.1 - - [06/Dec/2026 15:22:22] "POST /ask HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.245s
+
+OK

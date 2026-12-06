@@ -1,5 +1,9 @@
 # Data analyst learning assistant — Daniel Nizami
 
+## Current review-preparation branch
+
+[Review tasks, changes and actual check results](REVIEW-READY.md). The `review4-ready` branch adds an evidence-only action, clickable answer-to-passage citations, controlled error states and request validation. Six request tests and six local browser assertions passed. The new code is not yet claimed deployed; previous hosted generation evidence below remains historical evidence of the earlier version.
+
 Standalone Review 1 Plan record. This is my individual work, separate from the group content system and from the portfolio application.
 
 - **[Read the research](RESEARCH.md)**: sources, comparisons, decisions and changed/checked/next.

@@ -1,5 +1,9 @@
 # Actual presentation checks
 
+## Current preparation · December 6, 2026
+
+See [REVIEW-READY.md](REVIEW-READY.md). Six isolated HTTP/request tests passed; six local Chromium assertions passed, with [recorded browser results](evidence/review-ready-browser.json). No paid model calls were made. Saved generated output was used as a citation-rendering UI fixture only. No deployment or new human review is claimed. Earlier check entries below retain their original scope and dates.
+
 - Standalone build: passed using Python standard library; no dependency installation.
 - Real Chromium: page served successfully; section navigation targets resolved; search returned a matching section and followed its anchor.
 - Desktop (1280px) and narrow (390px) screenshots captured; narrow document overflow assertion passed. No JavaScript page errors observed.

@@ -1,5 +1,10 @@
 # Contributions and assistance
 
+## Review preparation · December 6, 2026
+
+- Reviewed summary: earlier records document Daniel’s topic choice, source comparison and RAG setup/deployment checks. AI prepared today’s interface changes and automated checks.
+- Accuracy/publication review: Daniel confirmed the summary and authorized the `review4-ready` branch in his RAG repository. The new personal walkthrough and Megan’s new review/retry remain pending. Publication is not deployment or evidence of a new model-generated answer.
+
 Migrated from the learner-reviewed App Studio planning record. Earlier context is available through saved summaries; this planning chat supplies the current decisions. AI-assisted paraphrases, not a transcript or grade.
 
 - Topic decision: I accepted AI's suggestion to plan a data analyst learning assistant after choosing a data analytics career direction.

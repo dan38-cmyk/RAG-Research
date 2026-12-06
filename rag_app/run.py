@@ -3,7 +3,7 @@ import argparse
 import datetime
 import hashlib
 from html.parser import HTMLParser
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIME = ROOT / 'runtime'
+RUNTIME = Path(os.environ.get('RAG_RUNTIME', str(ROOT / 'runtime')))
 URL = 'https://www.postgresql.org/docs/18/tutorial-agg.html'
 QUESTION = 'How do I filter groups after calculating totals?'
 
@@ -43,7 +43,7 @@ class SourceText(HTMLParser):
 
 
 def database():
-    RUNTIME.mkdir(exist_ok=True)
+    RUNTIME.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(RUNTIME / 'corpus.sqlite3')
     con.row_factory = sqlite3.Row
     con.execute('CREATE TABLE IF NOT EXISTS sources (url TEXT PRIMARY KEY, record TEXT NOT NULL)')
@@ -138,17 +138,41 @@ def generate(question, passages):
             'usage': result.get('usage'), 'provider_status': result.get('status')}
 
 
-def ask(question):
+def ask(question, use_model=True):
+    if not isinstance(question, str) or not isinstance(use_model, bool):
+        raise ValueError('Question must be text and use_model must be true or false.')
     question = question.strip()
     if not question or len(question) > 500:
         raise ValueError('Enter a question between 1 and 500 characters.')
     sources, passages = retrieve(question)
+    generation = generate(question, passages) if use_model else {
+        'status': 'retrieval_only', 'answer': None,
+        'message': 'Evidence inspection only. No model request was made.'}
     return {'question': question, 'retrieval': 'keyword overlap baseline; no embeddings',
-            'sources': sources, 'retrieved_chunks': passages, **generate(question, passages)}
+            'sources': sources, 'retrieved_chunks': passages, **generation}
 
 
 class Handler(BaseHTTPRequestHandler):
+    def send_json(self, status, output):
+        raw = json.dumps(output).encode()
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(raw)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_GET(self):
+        if self.path == '/health':
+            con = database()
+            try:
+                count = con.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]
+            finally:
+                con.close()
+            return self.send_json(200, {'status': 'ok', 'stored_chunks': count,
+                'retrieval': 'keyword baseline', 'model_configured': bool(
+                    os.environ.get('OPENAI_API_KEY') and os.environ.get('OPENAI_MODEL'))})
         if self.path == '/saved-check':
             path = ROOT / 'evidence' / 'where-having-check.json'
             if not path.exists():
@@ -174,29 +198,30 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get('Content-Length', '0'))
+            if self.headers.get('Content-Type', '').split(';')[0].strip() != 'application/json':
+                raise ValueError('Send a JSON question.')
             if not 0 < length <= 4096:
                 raise ValueError('Question request is too large or empty.')
             # Only accept same-origin browser requests; no cross-origin paid calls.
             origin = self.headers.get('Origin')
-            if origin and origin != f'http://{self.headers.get("Host")}':
+            host = self.headers.get('Host')
+            if origin and origin not in (f'http://{host}', f'https://{host}'):
                 raise ValueError('Use the question form on this site.')
-            question = json.loads(self.rfile.read(length))['question']
-            if not isinstance(question, str):
-                raise ValueError('Question must be text.')
-            output = ask(question)
+            payload = json.loads(self.rfile.read(length))
+            if not isinstance(payload, dict):
+                raise ValueError('Send a JSON object.')
+            output = ask(payload['question'], payload.get('use_model', True))
             status = 200
-        except (ValueError, KeyError):
+        except (ValueError, KeyError, TypeError, UnicodeError):
             output = {'status': 'invalid_request', 'message': 'Enter a question of at most 500 characters.'}
             status = 400
-        self.send_response(status)
-        self.send_header('Content-Type', 'application/json')
-        self.end_headers()
-        self.wfile.write(json.dumps(output).encode())
+        self.send_json(status, output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['import', 'check', 'serve'])
+    parser.add_argument('--port', type=int, default=8020)
     args = parser.parse_args()
     if args.command == 'import':
         print(json.dumps(import_source(), indent=2))
@@ -210,8 +235,8 @@ def main():
         path.write_text(json.dumps(result, indent=2))
         print(json.dumps(result, indent=2))
     else:
-        server = HTTPServer(('127.0.0.1', 8020), Handler)
-        print('Open http://127.0.0.1:8020. Stop with Ctrl+C.', flush=True)
+        server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+        print(f'Open http://127.0.0.1:{args.port}. Stop with Ctrl+C.', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
