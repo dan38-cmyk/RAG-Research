@@ -1,5 +1,9 @@
 # Actual presentation checks
 
+## Hosted follow-up · December 6, 2026
+
+The updated interface is now publicly verified at http://159.223.105.162/. Health reports 30 stored chunks and model configuration present; the explicit evidence-only request returned stored passages without generation. [Hosted Chromium checks](evidence/review-ready-hosted.json) passed for the evidence-only view/source link and 390px overflow. No new model answer, human review or retry is claimed. This supersedes the earlier not-yet-deployed status below; historical local and model-generation receipts retain their original scope.
+
 ## Current preparation · December 6, 2026
 
 See [REVIEW-READY.md](REVIEW-READY.md). Six isolated HTTP/request tests passed; six local Chromium assertions passed, with [recorded browser results](evidence/review-ready-browser.json). No paid model calls were made. Saved generated output was used as a citation-rendering UI fixture only. No deployment or new human review is claimed. Earlier check entries below retain their original scope and dates.

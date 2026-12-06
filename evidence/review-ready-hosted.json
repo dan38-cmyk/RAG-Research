@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-06T21:04:24.906072+00:00",
+  "actor": "AI read-only hosted browser verification",
+  "checks": [
+    {
+      "check": "hosted RAG evidence-only action and source link",
+      "passed": true
+    },
+    {
+      "check": "hosted RAG 390px overflow",
+      "passed": true
+    }
+  ],
+  "limits": "Evidence-only RAG request; no paid generation. This is not a human peer review or class demonstration."
+}

@@ -1,5 +1,9 @@
 # SQL assistant · Ready-for-review branch
 
+## Hosted follow-up · December 6, 2026
+
+The updated interface is now publicly verified at http://159.223.105.162/. Health reports 30 stored chunks and model configuration present; the explicit evidence-only request returned stored passages without generation. [Hosted Chromium checks](evidence/review-ready-hosted.json) passed for the evidence-only view/source link and 390px overflow. No new model answer, human review or retry is claimed. This supersedes the earlier not-yet-deployed status below; historical local and model-generation receipts retain their original scope.
+
 Prepared December 6, 2026 from `50c8629`, preserving the existing saved generation/hosted checks and Megan’s earlier issue links. New work is on `review4-ready`; it is not claimed deployed.
 
 ## What changed
