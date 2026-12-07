@@ -84,6 +84,8 @@ with sync_playwright() as pw:
         expect(page.locator('#status')).to_contain_text('Answer generated')
         page.locator('.citation-link').click()
         expect(page.locator('#evidence-pg18-test-001')).to_be_visible()
+        page.evaluate("() => { const target=document.createElement('div'); target.id='abbreviated-test'; document.body.append(target); answerText(target,'Use HAVING [pg18-test-001, 002].',[{id:'pg18-test-001'},{id:'pg18-test-002'}]); }")
+        expect(page.locator('#abbreviated-test .citation-link')).to_have_count(2)
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.screenshot(path=str(QA/'rag-review-fixes.png'),full_page=True)
