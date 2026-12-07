@@ -89,6 +89,26 @@ class Requests(unittest.TestCase):
         self.assertTrue(body['model_configured'])
         self.assertNotIn('never-return-this-key', json.dumps(body))
 
+    def test_uncited_refusal_is_insufficient_evidence(self):
+        with patch.object(run, 'generate', return_value={
+                'status': 'generated', 'answer': 'The evidence does not contain Amazon targets.'}):
+            code, body = self.request({'question': 'What was Amazon’s internal DEA target last week?'})
+        self.assertEqual(code, 200)
+        self.assertEqual(body['status'], 'insufficient_evidence')
+        self.assertIn('Insufficient evidence', body['message'])
+
+    def test_unknown_citation_does_not_establish_support(self):
+        with patch.object(run, 'generate', return_value={
+                'status': 'generated', 'answer': 'An unsupported assertion [invented-id].'}):
+            _, body = self.request({'question': run.QUESTION})
+        self.assertEqual(body['status'], 'insufficient_evidence')
+
+    def test_grouped_retrieved_citation_preserves_supported_answer(self):
+        with patch.object(run, 'generate', return_value={
+                'status': 'generated', 'answer': 'Use HAVING [pg18-test-001, another-id].'}):
+            _, body = self.request({'question': run.QUESTION})
+        self.assertEqual(body['status'], 'generated')
+
 
 if __name__ == '__main__':
     unittest.main()

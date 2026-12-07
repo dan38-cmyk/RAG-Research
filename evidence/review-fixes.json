@@ -1,0 +1,14 @@
+{
+  "executed_at_utc": "2026-12-07T02:40:25.111401+00:00",
+  "actor": "AI automated local checks",
+  "checks": [
+    "Group #1: failed snapshot reload/filter cannot restore old evidence; recovery works",
+    "Group #3: malformed, empty, unknown IDs and no explicit mode never load a sample",
+    "Group #2: real backend question prompts render, retain context/citations and are searchable; guide unchanged",
+    "Group #1/#3: anonymous valid live load; withdrawal plus network failure never revives stale content",
+    "Group: explicit snapshot remains usable at 390px with no script errors",
+    "RAG #3: unsupported UI fixture clearly refuses; unrelated candidates collapsed and labeled",
+    "RAG #3: supported HAVING UI fixture retains working citation and narrow layout"
+  ],
+  "limits": "Group uses actual shared backend and synthetic data; RAG browser uses mocked API responses plus separate real HTTP unit tests. No paid model call, hosted update or human peer retry."
+}

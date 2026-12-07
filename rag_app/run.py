@@ -148,6 +148,15 @@ def ask(question, use_model=True):
     generation = generate(question, passages) if use_model else {
         'status': 'retrieval_only', 'answer': None,
         'message': 'Evidence inspection only. No model request was made.'}
+    if generation['status'] == 'generated':
+        # A generated response without a retrieved citation is not a supported answer.
+        # Citation presence is a conservative display gate, not a factuality test.
+        citations = {identifier.strip() for group in re.findall(
+            r'\[([^\]]+)\]', generation.get('answer') or '')
+            for identifier in group.split(',')}
+        if not citations.intersection(p['id'] for p in passages):
+            generation = {**generation, 'status': 'insufficient_evidence',
+                          'message': 'Insufficient evidence: no supporting source citation was provided. Try a question about PostgreSQL aggregates.'}
     return {'question': question, 'retrieval': 'keyword overlap baseline; no embeddings',
             'sources': sources, 'retrieved_chunks': passages, **generation}
 
